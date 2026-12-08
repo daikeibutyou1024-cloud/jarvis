@@ -12,7 +12,9 @@ export async function onRequest({request,env}){
   if(start===dayStart(now)&&now<start+BAR+15000)return Response.json(report([],start,now));
   const data=report(await bitbankCandles(start),start,now);
   return Response.json(data,{headers:{'Cache-Control':'no-store','X-Paper-Version':VERSION}});
- }catch{
-  return Response.json({error:'bitbankの公開相場を取得できません。仮約定は作成していません。',version:VERSION},{status:503,headers:{'Cache-Control':'no-store'}});
+ }catch(e){
+  const raw=String(e?.message??'');
+  const code=/^bitbank HTTP \d{3}$/.test(raw)?raw:raw==='bitbank response'?'invalid_response':e?.name==='TimeoutError'?'timeout':'connection_error';
+  return Response.json({error:'bitbankの公開相場を取得できません。仮約定は作成していません。',version:VERSION,code},{status:503,headers:{'Cache-Control':'no-store'}});
  }
 }
