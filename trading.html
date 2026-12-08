@@ -1,6 +1,52 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>J.A.R.V.I.S. TRADING</title><style>body{background:#08111e;color:#e4f2ff;font:16px system-ui;margin:auto;padding:24px;max-width:900px}h1{color:#63d9ff}section{background:#122235;border:1px solid #29455b;border-radius:14px;padding:16px;margin:12px 0}button{padding:12px;background:#174963;color:white;border:1px solid #63d9ff;border-radius:8px}table{width:100%;font-size:14px;text-align:right}td,th{padding:8px}td:first-child,th:first-child{text-align:left}small{color:#a9bfd2}</style><h1>J.A.R.V.I.S. TRADING</h1><p>BTC/JPY · 仮想売買専用 · 実注文なし</p><a style="color:#63d9ff" href="/">既存ジャービス・音声会話</a><section><h2 id="price">価格取得待ち</h2><p id="status">停止中</p><button id="start">監視開始</button> <button id="stop">停止</button><p><small>画面を開いている間のみ稼働。各戦略10万円、片道手数料0.12%を仮定。実際の約定は保証されません。</small></p></section><section><table><thead><tr><th>戦略</th><th>評価額</th><th>損益</th><th>取引数</th></tr></thead><tbody id="rows"></tbody></table></section><section><h3>取引履歴</h3><pre id="log" style="white-space:pre-wrap"></pre></section><script type="module">
-const names=['トレンド','逆張り','短期','急変','総合'];const fee=.0012;let timer=null,busy=false,active=false;const $=id=>document.getElementById(id);let state={history:[],bots:names.map(name=>({name,cash:100000,qty:0,entry:0,n:0})),log:[]};try{const saved=JSON.parse(localStorage.getItem('jarvis-paper-v1'));if(saved?.bots?.length===5)state=saved}catch{}
-const yen=n=>Math.round(n).toLocaleString('ja-JP')+'円';function render(bid=state.history.at(-1)||0){$('rows').replaceChildren(...state.bots.map(b=>{const tr=document.createElement('tr');const value=b.cash+b.qty*bid*(1-fee);for(const v of [b.name,yen(value),yen(value-100000),b.n]){const td=document.createElement('td');td.textContent=v;tr.append(td)}return tr}));$('log').textContent=state.log.slice(-30).reverse().join('\n')}
-async function tick(){if(busy||!active)return;busy=true;try{const r=await fetch('https://public.bitbank.cc/btc_jpy/ticker',{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();const bid=Number(j.data?.buy),ask=Number(j.data?.sell),last=Number(j.data?.last),ts=Number(j.data?.timestamp);if(j.success!==1||![bid,ask,last,ts].every(Number.isFinite)||bid<=0||ask<bid||last<=0||Math.abs(Date.now()-ts)>120000)throw Error('価格データ無効・古い');if(!active)return;$('price').textContent=yen(last);$('status').textContent='監視中 '+new Date(ts).toLocaleTimeString('ja-JP');const h=state.history;h.push(last);if(h.length>120)h.shift();if(h.length>=20){const avg=n=>h.slice(-n).reduce((a,b)=>a+b,0)/n;const fast=avg(5),slow=avg(20),change=last/h.at(-6)-1;const signals=[fast>slow*1.001,last<slow*.995,change>.002,change>.005,fast>slow*1.001&&change>.002];const exits=[fast<slow,last>=slow,change<0,change<0,fast<slow||change<0];state.bots.forEach((b,i)=>{let action='';if(b.qty>0&&(bid/b.entry<.99||bid/b.entry>1.02||exits[i])){b.cash+=b.qty*bid*(1-fee);b.qty=0;b.n++;action='売却 '+yen(bid)}else if(!b.qty&&signals[i]&&b.cash>1000){const budget=b.cash*.25;b.qty=budget/(ask*(1+fee));b.cash-=budget;b.entry=ask;b.n++;action='購入 '+yen(ask)}if(action)state.log.push(new Date().toLocaleString('ja-JP')+' '+b.name+' '+action)})}state.log=state.log.slice(-200);localStorage.setItem('jarvis-paper-v1',JSON.stringify(state));render(bid)}catch(e){$('status').textContent='取得失敗・売買停止: '+e.message}finally{busy=false}}
-$('start').onclick=()=>{if(active)return;active=true;tick();timer=setInterval(tick,15000)};$('stop').onclick=()=>{active=false;clearInterval(timer);$('status').textContent='停止中'};render();
-</script></html>
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>J.A.R.V.I.S. | 仮想トレード</title>
+<style>
+:root{color-scheme:dark;--ink:#e8f4ff;--muted:#a4bbcb;--line:#294658;--blue:#78dffa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#183649,#0a1422 55%);color:var(--ink);font:15px system-ui,sans-serif;min-height:100svh}main{width:min(860px,100%);margin:auto;padding:28px clamp(14px,4vw,34px) 44px}header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:24px}h1{font-size:clamp(21px,5vw,32px);margin:3px 0}h2{font-size:17px;margin:0 0 12px}.label{letter-spacing:.15em;color:var(--blue);font-size:12px}.badge{background:#144056;border:1px solid #3b7991;border-radius:99px;padding:6px 12px;color:#c2effe;font-size:12px}.panel{background:#102233;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}.hero{display:flex;align-items:center;flex-wrap:wrap;gap:14px;justify-content:space-between}.price{font-size:clamp(25px,6vw,38px);font-weight:700;font-variant-numeric:tabular-nums}.muted,small{color:var(--muted)}label,select{color:var(--ink)}select{background:#132d41;border:1px solid #55748a;border-radius:8px;padding:9px;margin-left:5px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:clamp(12px,3.3vw,15px)}th,td{text-align:right;padding:10px 4px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}tbody tr:last-child td{border:0}.gain{color:#8aebce}.loss{color:#ffaaa4}details summary{cursor:pointer;padding:3px 0}ul{padding-left:20px}li{margin:7px 0}.events{max-height:260px;overflow:auto}.error{color:#ffb4a8}
+</style>
+<main>
+<header><div><div class="label">J.A.R.V.I.S. / BTC・JPY</div><h1>仮想トレード</h1></div><span class="badge">実注文なし</span></header>
+<section class="panel hero">
+<div><div class="muted">bitbank · 最新の確定値</div><div id="price" class="price">—</div><div id="status" class="muted" role="status">公開相場を取得中</div></div>
+<label>成績日 <select id="day" aria-label="成績日"></select></label>
+</section>
+<section class="panel"><h2>戦略別の成績</h2><table><thead><tr><th scope="col">戦略</th><th scope="col">手数料後損益</th><th scope="col">手数料</th><th scope="col">決済</th></tr></thead><tbody id="rows"><tr><td colspan="4">読み込み中</td></tr></tbody></table></section>
+<section class="panel"><h2>次に検証すること</h2><ul id="notes"><li>成績取得後に表示</li></ul></section>
+<details class="panel"><summary>仮想約定の履歴・計算条件</summary><p class="muted">各戦略10万円から毎日リセット。5分足で判定し、原則として次の足の始値で仮約定。片道手数料0.10%、価格のずれ0.05%を仮定。日末に仮決済。実際の板・約定ではありません。画面を閉じていた時間は確定足から再計算します。</p><ul class="events" id="events"></ul></details>
+</main>
+<script type="module">
+const $=id=>document.getElementById(id), fmt=new Intl.NumberFormat('ja-JP',{style:'currency',currency:'JPY',maximumFractionDigits:0});
+const date=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric'});
+const time=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const yen=n=>fmt.format(Math.abs(n)), signed=n=>Math.round(n)===0?yen(0):(n>0?'+':'−')+yen(n);
+let seq=0,controller,reloading=false,dayKey='';
+function fillDays(){
+ const now=Date.now(), label=date.format(now); if(dayKey===label)return;dayKey=label;
+ $('day').replaceChildren(...Array.from({length:8},(_,i)=>new Option(i===0?'今日':i===1?'昨日':date.format(now-i*86400000),i)));
+}
+function list(id,values){$(id).replaceChildren(...values.map(x=>{const li=document.createElement('li');li.textContent=x;return li}));}
+async function update(){
+ fillDays();const pass=++seq;controller?.abort();controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),12000);reloading=true;
+ try{
+  const r=await fetch('/api/paper-trading?day='+encodeURIComponent($('day').value),{cache:'no-store',signal:controller.signal});
+  const j=await r.json();if(!r.ok)throw Error(j.error||'相場を取得できません');if(pass!==seq)return;
+  $('price').textContent=j.price===null?'—':yen(j.price);$('status').classList.toggle('error',j.state==='gap');
+  $('status').textContent=j.date+' JST · '+(j.state==='gap'?'相場欠損・判定保留':j.state==='closed'?'日次確定':j.asOf?time.format(j.asOf)+'確定':'最初の5分足を待機')+' · '+j.count+'本';
+  $('rows').replaceChildren(...j.strategies.map(b=>{
+   const tr=document.createElement('tr');[b.name,signed(b.pnl),yen(b.fees),b.trades+'回'].forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===1&&Math.round(b.pnl)!==0)td.className=b.pnl>0?'gain':'loss';tr.append(td)});return tr;
+  }));
+  list('notes',j.notes);
+  const log=j.strategies.flatMap(b=>b.events.map(e=>({...e,name:b.name}))).sort((a,b)=>b.ts-a.ts).slice(0,40);
+  list('events',log.length?log.map(e=>time.format(e.ts)+' '+e.name+' '+(e.side==='buy'?'買い':'売り')+' '+yen(e.price)+(e.pnl===undefined?'':' · 損益 '+signed(e.pnl))):['仮想約定はまだありません。']);
+ }catch(e){if(pass!==seq)return;$('price').textContent='—';$('status').classList.add('error');$('status').textContent=e.name==='AbortError'?'相場取得がタイムアウトしました':e.message;
+   const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.textContent='成績は取得できませんでした';tr.append(td);$('rows').replaceChildren(tr);list('notes',['公開相場の取得後に再表示します。']);list('events',[]);
+ }finally{clearTimeout(timeout);if(pass===seq)reloading=false;}
+}
+$('day').addEventListener('change',update);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!reloading)update()});
+update();setInterval(()=>{if(!document.hidden&&!reloading&&$('day').value==='0')update()},60000);
+</script>
+</html>
