@@ -1,0 +1,6 @@
+# Preview-only background clock (not automatically deployed with Pages)
+- The Pages app has no timers on the server: it reconstructs paper fills from the public bitbank five-minute bars on demand, even for periods when no page was open.
+- To produce timestamped background snapshots, deploy this **separate** Worker and bind a **new preview-only** KV namespace, after confirming the free quota and account. Do not connect JARVIS_DB or touch the Pages production settings or main branch.
+- Schedule at minute 01, 06, …56 UTC. It processes completed candles only, stores only increasing complete prefixes, and finalizes and retries the previous JST day's report in the first 30 minutes. At most 289 successful writes per complete day, plus reads; reports expire after 31 days. Cloudflare limits also apply across the account.
+- Confirm the first genuine Cron invocation from Workers Logs and compare /scheduled-report?day=0 data with the Pages report before marking background execution active. The Worker cannot submit orders: no authenticated bitbank client, wallet, exchange credentials, POST, or withdrawal routes. Only public BTC/JPY candles are requested.
+- Daily reporting may independently read the verified Pages day=1 endpoint; distinguish a replay report from a scheduled Worker snapshot. Strategy proposals are rules-based hypotheses, not automatic parameter changes.

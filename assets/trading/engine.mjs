@@ -19,7 +19,7 @@ export function report(rows,start,now){
   const px=price*(1+(side==='buy'?SLIP:-SLIP));
   if(side==='buy'){
    const budget=b.cash*.25; if(budget<1000)return;
-   b.qty=Math.floor(budget/(px*(1+FEE))*1e8)/1e8;if(!b.qty)return;
+   b.qty=Math.floor(budget/(px*(1+FEE))*1e4)/1e4;if(!b.qty)return;
    const gross=b.qty*px,fee=gross*FEE;b.entry=gross+fee;b.fees+=fee;b.cash-=b.entry;
    b.events.push({side,ts,price:px,fee,reason});return;
   }

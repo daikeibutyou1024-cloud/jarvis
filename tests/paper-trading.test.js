@@ -36,3 +36,12 @@ test('public read only, page API rejects production and all writes',async()=>{
  await bitbankCandles(start,async(url,opt)=>{calls.push([url,opt.method]);return Response.json({success:1,data:{candlestick:[{type:'5min',ohlcv:[]}]}})});
  assert.deepEqual(calls,[['https://public.bitbank.cc/btc_jpy/candlestick/5min/20261207','GET'],['https://public.bitbank.cc/btc_jpy/candlestick/5min/20261208','GET']]);
 });
+test('separate scheduled run writes one increasing snapshot; duplicate does not write',async()=>{
+ const {runScheduled}=await import('../paper-worker/index.mjs');
+ const mem=new Map();let writes=0;
+ const kv={get:async k=>mem.get(k)??null,put:async(k,v)=>{writes++;mem.set(k,JSON.parse(v));}};
+ const data=async url=>{const d=url.endsWith('20261207')?'2026-12-07':'2026-12-08';const part=rows.filter(x=>new Date(x[5]).toISOString().startsWith(d));return Response.json({success:1,data:{candlestick:[{type:'5min',ohlcv:part}]}})};
+ const t=start+36*BAR+60000;
+ await runScheduled({PAPER_REPORTS:kv},t,data);await runScheduled({PAPER_REPORTS:kv},t,data);
+ assert.equal(writes,1);assert.equal([...mem.values()][0].count,36);assert.equal([...mem.values()][0].scheduledAt,t);
+});
