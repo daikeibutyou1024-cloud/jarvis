@@ -45,3 +45,14 @@ test('separate scheduled run writes one increasing snapshot; duplicate does not 
  await runScheduled({PAPER_REPORTS:kv},t,data);await runScheduled({PAPER_REPORTS:kv},t,data);
  assert.equal(writes,1);assert.equal([...mem.values()][0].count,36);assert.equal([...mem.values()][0].scheduledAt,t);
 });
+
+test('Pages only accepts a fresh and complete snapshot for the requested JST day',async()=>{
+ const {isCurrentSnapshot}=await import('../functions/api/paper-trading.js');
+ const stop=start+DAY,now=stop+60000;
+ const data={...report(rows,start,now),scheduledAt:now};
+ assert.equal(isCurrentSnapshot(data,start,now),true);
+ assert.equal(isCurrentSnapshot({...data,count:287},start,now),false);
+ assert.equal(isCurrentSnapshot(data,start-DAY,now),false);
+ assert.equal(isCurrentSnapshot({...data,scheduledAt:now+1},start,now),false);
+ assert.equal(isCurrentSnapshot({...data,version:'different'},start,now),false);
+});
