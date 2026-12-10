@@ -2,16 +2,18 @@
 <title>J.A.R.V.I.S. | トレード管制室</title>
 <style>
 :root{color-scheme:dark;--bg:#070a10;--panel:#0b121b;--line:#293949;--muted:#a0b1c4;--text:#edf6ff;--pulse:#83dfff;--green:#75e6ad;--red:#ff9ba7;font:14px system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 36% 0%,#132139,transparent 58%),var(--bg);color:var(--text)}main{max-width:1340px;margin:auto;padding:24px clamp(14px,3vw,42px) 36px}header,.section-head,.footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.kicker,.tag,.idx,.section-head span{font:700 11px ui-monospace,monospace;letter-spacing:.15em;color:var(--pulse)}h1{font-size:clamp(26px,5vw,42px);letter-spacing:.035em;margin:2px 0 3px}h2{font-size:15px;margin:0;font-weight:700;letter-spacing:.06em}.muted{color:var(--muted)}.tag{border:1px solid #365f71;background:#132b38;padding:7px 10px;border-radius:4px;color:#baf1ff}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.controls label{color:var(--muted);font-size:12px}select{background:#101c28;color:var(--text);border:1px solid #405568;border-radius:4px;padding:8px;margin-left:5px;min-height:40px}a{color:var(--pulse)}:focus-visible{outline:2px solid var(--pulse);outline-offset:3px}.grid{display:grid;grid-template-columns:minmax(270px,.85fr) minmax(400px,1.5fr);gap:12px;margin:18px 0 12px}.panel{background:linear-gradient(160deg,#101927,var(--panel) 68%);border:1px solid var(--line);border-radius:7px;min-width:0;padding:14px;position:relative}.section-head{border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:10px}.terminal{min-height:320px;display:flex;flex-direction:column}.terminal canvas{width:100%;height:210px;display:block}.terminal p{margin:0;font-size:12px}.market strong{font-size:clamp(27px,5vw,39px);font-variant-numeric:tabular-nums}.market svg{display:block;width:100%;height:176px;margin-top:5px;overflow:visible}.axes{display:flex;justify-content:space-between;gap:7px;font:12px ui-monospace,monospace;color:var(--muted)}.number{font-variant-numeric:tabular-nums}.plus{color:var(--green)}.minus,.error{color:var(--red)}ul{list-style:none;padding:0;margin:0}.log{max-height:225px;overflow:auto}.log li{border-bottom:1px solid var(--line);padding:7px 0;display:grid;grid-template-columns:44px minmax(75px,1fr) 28px minmax(72px,auto);gap:6px;font-size:12px;font-variant-numeric:tabular-nums}.log li:last-child{border:0}.log li.empty{display:block}.notes{margin-top:12px}.notes li{margin:5px 0}.footer{margin-top:13px;font-size:12px}.table{width:100%;border-collapse:collapse;font-size:clamp(11px,2.9vw,14px);font-variant-numeric:tabular-nums}.table th,.table td{border-bottom:1px solid var(--line);text-align:right;padding:11px 3px;white-space:nowrap}.table th:first-child,.table td:first-child{text-align:left}.table th{color:var(--muted);font-weight:500}.table tr:last-child td{border:0}details{margin-top:12px;font-size:12px;color:var(--muted)}summary{cursor:pointer;min-height:28px;line-height:28px}@media(max-width:780px){main{padding-top:16px}.grid{grid-template-columns:minmax(0,1fr)}.terminal{min-height:0}.terminal canvas{height:142px}.market svg{height:140px}.panel{padding:12px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
-</style>
+
+:root{--bg:#05070b;--panel:#080e16;--line:#263646}.panel{background:linear-gradient(145deg,#101a26,#080e16 58%);border-radius:3px}.decision{margin-top:16px;border-top:2px solid var(--pulse);padding:12px 14px}.decision-grid{display:grid;grid-template-columns:minmax(200px,.82fr) minmax(0,2.2fr);gap:14px;align-items:center}.verdict{color:var(--pulse);display:block;font-size:clamp(25px,4vw,42px);line-height:1.1;margin:7px 0 5px}.decision small{display:block;color:var(--muted);line-height:1.45}.reasons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.reason{padding:7px 9px;background:#0b1420;border:1px solid var(--line);min-width:0}.reason strong{display:block;font:700 19px ui-monospace,monospace;margin:4px 0}.decision-caution{margin:8px 0 0;font-size:11px;color:var(--muted)}.reason-title{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:11px}.verdict.yes{color:var(--green)}.verdict.wait{color:#f5cc80}.grid{grid-template-columns:minmax(210px,.92fr) minmax(215px,1fr) minmax(300px,1.38fr);gap:8px;margin-top:9px}.terminal{grid-column:2;grid-row:1}.market{grid-column:3;grid-row:1}.performance{grid-column:1;grid-row:1}.fill-log{grid-column:2 / 4}.notes{grid-column:1;grid-row:2;margin:0}.terminal canvas{height:220px}.kicker{font-size:10px}.table th,.table td{padding-inline:2px}.table{font-size:12px}.grid>.panel{padding:11px}.market strong{font-size:clamp(26px,3vw,37px)}@media(max-width:990px){.grid{grid-template-columns:minmax(230px,.85fr) minmax(0,1.3fr)}.terminal,.market,.performance,.fill-log,.notes{grid-column:auto;grid-row:auto}.notes{grid-column:1 / -1}.decision-grid{grid-template-columns:minmax(155px,.8fr) minmax(0,2fr)}}@media(max-width:650px){.grid,.decision-grid{grid-template-columns:minmax(0,1fr)}.decision-grid{gap:9px}.reasons{gap:4px}.reason{padding:6px}.reason strong{font-size:15px}.reason small{font-size:10px}.terminal canvas{height:143px}.terminal{grid-row:2}.market{grid-row:1}}</style>
 <main>
 <header><div><div class="kicker">J.A.R.V.I.S. / BTC・JPY</div><h1>トレード管制室</h1></div><div class="controls"><span class="tag">仮想売買専用</span><label>成績日<select id="day"></select></label></div></header>
+<section class="panel decision" aria-labelledby="decision-heading"><div class="section-head"><h2 id="decision-heading">買い判断の根拠</h2><span>00 / SIGNAL CHECK</span></div><div class="decision-grid"><div><div class="kicker">仮想検証用シグナル</div><strong class="verdict" id="verdict">判定待ち</strong><small id="decision-status" role="status">5分足と成績を確認中</small></div><ul class="reasons" id="reasons"></ul></div><p class="decision-caution" id="caution">固定ルールで判定。実注文・利益の予測ではありません。</p></section>
 <div class="grid">
 <section class="panel terminal"><div class="section-head"><h2>稼働状況</h2><span>01 / CORE</span></div><canvas id="orb" aria-hidden="true"></canvas><p><span id="state" class="tag">取得中</span></p><p id="status" class="muted" role="status" style="margin-top:9px">公開相場に接続中</p></section>
 <section class="panel market"><div class="section-head"><h2>BTC / JPY</h2><span>02 / BITBANK</span></div><strong id="price">—</strong><div id="chart-status" class="muted">5分足の終値</div><svg id="chart" viewBox="0 0 600 160" preserveAspectRatio="none" role="img" aria-label="BTC / JPY 5分足終値"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#62ccf2" stop-opacity=".28"/><stop offset="1" stop-color="#62ccf2" stop-opacity="0"/></linearGradient></defs><path d="M0 12H600 M0 58H600 M0 104H600 M0 150H600" stroke="#263d50" fill="none"/><path id="area" fill="url(#fill)"/><path id="trace" fill="none" stroke="#83dfff" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><div id="axes" class="axes"></div></section>
-<section class="panel"><div class="section-head"><h2>戦略の成績</h2><span>03 / P&amp;L</span></div><table class="table"><thead><tr><th scope="col">戦略</th><th scope="col">手数料後損益</th><th scope="col">手数料</th><th scope="col">決済</th></tr></thead><tbody id="results"><tr><td colspan="4">取得中</td></tr></tbody></table></section>
-<section class="panel"><div class="section-head"><h2>仮想約定ログ</h2><span>04 / FILLS</span></div><ul class="log" id="events"><li class="empty muted">取得中</li></ul></section>
-</div>
+<section class="panel performance"><div class="section-head"><h2>戦略の成績</h2><span>03 / P&amp;L</span></div><table class="table"><thead><tr><th scope="col">戦略</th><th scope="col">手数料後損益</th><th scope="col">手数料</th><th scope="col">決済</th></tr></thead><tbody id="results"><tr><td colspan="4">取得中</td></tr></tbody></table></section>
+<section class="panel fill-log"><div class="section-head"><h2>仮想約定ログ</h2><span>04 / FILLS</span></div><ul class="log" id="events"><li class="empty muted">取得中</li></ul></section>
 <section class="panel notes"><div class="section-head"><h2>次に検証すること</h2><span>05 / REVIEW</span></div><ul id="notes"><li class="muted">取得中</li></ul></section>
+</div>
 <div class="footer"><span class="muted">実注文なし・bitbank公開データのみ</span><a href="/trading">シンプル版へ戻る</a></div>
 <details><summary>計算条件</summary>1戦略につき毎日10万円から開始。5分足で判定し、原則として次の足の始値で仮約定。片道手数料0.10%、約定価格のずれ0.05%を仮定。表示は実約定ではありません。</details>
 </main>
@@ -38,11 +40,42 @@ function render(j){
  const events=j.strategies.flatMap(s=>s.events.map(e=>({...e,name:s.name}))).sort((a,b)=>b.ts-a.ts).slice(0,40);
  $('events').replaceChildren(...(events.length?events.map(e=>{const li=el('li','');li.append(el('time',tf.format(e.ts),'muted'),el('span',e.name),el('span',e.side==='buy'?'買い':'売り',e.side==='buy'?'plus':'minus'),el('span',yen(e.price)));return li;}):[el('li','この日の仮想約定はありません','empty muted')]));
 }
+function assess(s,series,now,live){
+ if(!s||!Array.isArray(series))return {ok:false,why:'成績と価格データの両方が必要です。'};
+ if(s.state==='gap')return {ok:false,why:'相場データに欠損があるため判定を止めています。'};
+ if(!Number.isFinite(s.asOf)||!Number.isFinite(s.feeRate)||!Number.isFinite(s.slippage)||s.feeRate<0||s.slippage<0||s.feeRate>=1||s.slippage>=1)return {ok:false,why:'確定足または計算条件を確認できません。'};
+ if(live&&(now-s.asOf>10*60*1000||s.asOf>now))return {ok:false,why:'データが古いか時刻が一致しないため、次の更新を待ちます。'};
+ const p=series.filter(q=>Array.isArray(q)&&q[0]<s.asOf).slice(-24);
+ if(p.length<24)return {ok:false,why:'直近2時間分（5分足24本）がそろうまで判定しません。'};
+ if(p.at(-1)[0]!==s.asOf-300000||p.at(-1)[1]!==s.price||p.some(([t,v],i)=>!Number.isFinite(v)||v<=0||(i>0&&t-p[i-1][0]!==300000)))return {ok:false,why:'価格と成績の時刻がそろっていないため判定を保留します。'};
+ const prices=p.map(x=>x[1]),avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+ const short=avg(prices.slice(-6)),long=avg(prices),trend=(short/long-1)*100;
+ const last=prices.at(-1),move=(last/prices.at(-4)-1)*100, strength=(Math.max(...prices)/Math.min(...prices)-1)*100;
+ const cost=(((1+s.feeRate)*(1+s.slippage))/((1-s.feeRate)*(1-s.slippage))-1)*100;
+ const reasons=[
+  {name:'トレンド',value:trend,pass:trend>0,detail:'30分の平均が2時間の平均を上回る'},
+  {name:'直近の勢い',value:move,pass:move>0,detail:'15分前の終値より上がっている'},
+  {name:'値動きとコスト',value:strength,pass:strength>=cost*2,detail:'直近2時間の値幅が想定往復コストの2倍以上'}
+ ];return {ok:true,reasons,score:reasons.filter(x=>x.pass).length,cost};
+}
+function signal(j,m,live){
+ const v=$('verdict'), line=$('decision-status'), items=$('reasons');
+ const model=(j&&m&&j.date!==m.date)?{ok:false,why:'選択日の価格と成績が一致していません。'}:assess(j,m?.points,Date.now(),live);
+ v.className='verdict';items.replaceChildren();
+ if(!model.ok){v.textContent='判定保留';line.textContent=model.why;$('caution').textContent='固定ルールで判定。実注文・利益の予測ではありません。';return;}
+ const yes=model.score===3;
+ v.textContent=yes?'買い候補':'見送り';v.classList.add(yes?'yes':'wait');
+ line.textContent=(live?'現在':'過去日の引け時点')+' · '+model.score+'/3 条件通過 · '+(yes?'3条件すべて通過':model.reasons.filter(r=>!r.pass).map(r=>r.name).join('・')+'が未達');
+ const pct=(n,sign=false)=>(sign&&n>0?'＋':'')+n.toFixed(2)+'%';
+ items.replaceChildren(...model.reasons.map((r,i)=>{const li=el('li','','reason'),head=el('div','','reason-title');head.append(el('span',r.name),el('span',r.pass?'通過':'未達',r.pass?'plus':'minus'));li.append(head,el('strong',pct(r.value,i!==2),r.pass?'plus':'minus'),el('small',i===2?r.detail+'（基準 '+pct(model.cost*2)+'）':r.detail));return li;}));
+ $('caution').textContent='想定往復コスト 約'+pct(model.cost)+'（手数料＋約定価格のずれ）。値幅は過去の動きで、取れる利益ではありません。';
+}
+
 async function refresh(manual=false){refreshDates();const seq=++ticket, day=$('day').value;controller?.abort();controller=new AbortController();const abort=controller, end=setTimeout(()=>abort.abort(),13000);
- if(manual){$('state').textContent='取得中';$('status').textContent='選択した日のデータを取得中';$('price').textContent='—';$('results').replaceChildren();$('events').replaceChildren();$('notes').replaceChildren();plot([]);$('chart-status').textContent='5分足を取得中';}
- const results=get('/api/paper-trading?day='+day,abort.signal).then(j=>{if(seq===ticket)render(j);}).catch(()=>{if(seq===ticket)failure('成績を再取得できませんでした');});
- const prices=get('/api/paper-chart?day='+day,abort.signal).then(j=>{if(seq===ticket)plot(j.points);}).catch(()=>{if(seq===ticket){plot([]);$('chart-status').textContent='チャートを取得できませんでした';}});
- await Promise.all([results,prices]);clearTimeout(end);
+ if(manual){$('verdict').textContent='判定待ち';$('verdict').className='verdict';$('decision-status').textContent='選択した日の足を確認中';$('reasons').replaceChildren();$('caution').textContent='固定ルールで判定。実注文・利益の予測ではありません。';$('state').textContent='取得中';$('status').textContent='選択した日のデータを取得中';$('price').textContent='—';$('results').replaceChildren();$('events').replaceChildren();$('notes').replaceChildren();plot([]);$('chart-status').textContent='5分足を取得中';}
+ const results=get('/api/paper-trading?day='+day,abort.signal).then(j=>{if(seq===ticket)render(j);return j;}).catch(()=>{if(seq===ticket)failure('成績を再取得できませんでした');});
+ const prices=get('/api/paper-chart?day='+day,abort.signal).then(j=>{if(seq===ticket)plot(j.points);return j;}).catch(()=>{if(seq===ticket){plot([]);$('chart-status').textContent='チャートを取得できませんでした';}});
+ const [j,m]=await Promise.all([results,prices]);if(seq===ticket)signal(j,m,day==='0');clearTimeout(end);
 }
 $('day').addEventListener('change',()=>refresh(true));refresh();setInterval(()=>{if(!document.hidden&&$('day').value==='0')refresh();},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('day').value==='0')refresh();});
 const c=$('orb'),g=c.getContext('2d'), reduced=matchMedia('(prefers-reduced-motion: reduce)'), dots=Array.from({length:400},(_,i)=>{const z=1-2*(i+.5)/400, a=i*2.3999632297, r=Math.sqrt(1-z*z);return [r*Math.cos(a),z,r*Math.sin(a)]});let last=-1e3, frame=0;
