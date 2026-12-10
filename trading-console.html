@@ -3,16 +3,20 @@
 <style>
 :root{color-scheme:dark;--bg:#070a10;--panel:#0b121b;--line:#293949;--muted:#a0b1c4;--text:#edf6ff;--pulse:#83dfff;--green:#75e6ad;--red:#ff9ba7;font:14px system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 36% 0%,#132139,transparent 58%),var(--bg);color:var(--text)}main{max-width:1340px;margin:auto;padding:24px clamp(14px,3vw,42px) 36px}header,.section-head,.footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.kicker,.tag,.idx,.section-head span{font:700 11px ui-monospace,monospace;letter-spacing:.15em;color:var(--pulse)}h1{font-size:clamp(26px,5vw,42px);letter-spacing:.035em;margin:2px 0 3px}h2{font-size:15px;margin:0;font-weight:700;letter-spacing:.06em}.muted{color:var(--muted)}.tag{border:1px solid #365f71;background:#132b38;padding:7px 10px;border-radius:4px;color:#baf1ff}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.controls label{color:var(--muted);font-size:12px}select{background:#101c28;color:var(--text);border:1px solid #405568;border-radius:4px;padding:8px;margin-left:5px;min-height:40px}a{color:var(--pulse)}:focus-visible{outline:2px solid var(--pulse);outline-offset:3px}.grid{display:grid;grid-template-columns:minmax(270px,.85fr) minmax(400px,1.5fr);gap:12px;margin:18px 0 12px}.panel{background:linear-gradient(160deg,#101927,var(--panel) 68%);border:1px solid var(--line);border-radius:7px;min-width:0;padding:14px;position:relative}.section-head{border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:10px}.terminal{min-height:320px;display:flex;flex-direction:column}.terminal canvas{width:100%;height:210px;display:block}.terminal p{margin:0;font-size:12px}.market strong{font-size:clamp(27px,5vw,39px);font-variant-numeric:tabular-nums}.market svg{display:block;width:100%;height:176px;margin-top:5px;overflow:visible}.axes{display:flex;justify-content:space-between;gap:7px;font:12px ui-monospace,monospace;color:var(--muted)}.number{font-variant-numeric:tabular-nums}.plus{color:var(--green)}.minus,.error{color:var(--red)}ul{list-style:none;padding:0;margin:0}.log{max-height:225px;overflow:auto}.log li{border-bottom:1px solid var(--line);padding:7px 0;display:grid;grid-template-columns:44px minmax(75px,1fr) 28px minmax(72px,auto);gap:6px;font-size:12px;font-variant-numeric:tabular-nums}.log li:last-child{border:0}.log li.empty{display:block}.notes{margin-top:12px}.notes li{margin:5px 0}.footer{margin-top:13px;font-size:12px}.table{width:100%;border-collapse:collapse;font-size:clamp(11px,2.9vw,14px);font-variant-numeric:tabular-nums}.table th,.table td{border-bottom:1px solid var(--line);text-align:right;padding:11px 3px;white-space:nowrap}.table th:first-child,.table td:first-child{text-align:left}.table th{color:var(--muted);font-weight:500}.table tr:last-child td{border:0}details{margin-top:12px;font-size:12px;color:var(--muted)}summary{cursor:pointer;min-height:28px;line-height:28px}@media(max-width:780px){main{padding-top:16px}.grid{grid-template-columns:minmax(0,1fr)}.terminal{min-height:0}.terminal canvas{height:142px}.market svg{height:140px}.panel{padding:12px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 
-:root{--bg:#05070b;--panel:#080e16;--line:#263646}.panel{background:linear-gradient(145deg,#101a26,#080e16 58%);border-radius:3px}.decision{margin-top:16px;border-top:2px solid var(--pulse);padding:12px 14px}.decision-grid{display:grid;grid-template-columns:minmax(200px,.82fr) minmax(0,2.2fr);gap:14px;align-items:center}.verdict{color:var(--pulse);display:block;font-size:clamp(25px,4vw,42px);line-height:1.1;margin:7px 0 5px}.decision small{display:block;color:var(--muted);line-height:1.45}.reasons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.reason{padding:7px 9px;background:#0b1420;border:1px solid var(--line);min-width:0}.reason strong{display:block;font:700 19px ui-monospace,monospace;margin:4px 0}.decision-caution{margin:8px 0 0;font-size:11px;color:var(--muted)}.reason-title{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:11px}.verdict.yes{color:var(--green)}.verdict.wait{color:#f5cc80}.grid{grid-template-columns:minmax(210px,.92fr) minmax(215px,1fr) minmax(300px,1.38fr);gap:8px;margin-top:9px}.terminal{grid-column:2;grid-row:1}.market{grid-column:3;grid-row:1}.performance{grid-column:1;grid-row:1}.fill-log{grid-column:2 / 4}.notes{grid-column:1;grid-row:2;margin:0}.terminal canvas{height:220px}.kicker{font-size:10px}.table th,.table td{padding-inline:2px}.table{font-size:12px}.grid>.panel{padding:11px}.market strong{font-size:clamp(26px,3vw,37px)}@media(max-width:990px){.grid{grid-template-columns:minmax(230px,.85fr) minmax(0,1.3fr)}.terminal,.market,.performance,.fill-log,.notes{grid-column:auto;grid-row:auto}.notes{grid-column:1 / -1}.decision-grid{grid-template-columns:minmax(155px,.8fr) minmax(0,2fr)}}@media(max-width:650px){.grid,.decision-grid{grid-template-columns:minmax(0,1fr)}.decision-grid{gap:9px}.reasons{gap:4px}.reason{padding:6px}.reason strong{font-size:15px}.reason small{font-size:10px}.terminal canvas{height:143px}.terminal{grid-row:2}.market{grid-row:1}}</style>
+:root{--bg:#05070b;--panel:#080e16;--line:#263646}.panel{background:linear-gradient(145deg,#101a26,#080e16 58%);border-radius:3px}.decision{margin-top:16px;border-top:2px solid var(--pulse);padding:12px 14px}.decision-grid{display:grid;grid-template-columns:minmax(200px,.82fr) minmax(0,2.2fr);gap:14px;align-items:center}.verdict{color:var(--pulse);display:block;font-size:clamp(25px,4vw,42px);line-height:1.1;margin:7px 0 5px}.decision small{display:block;color:var(--muted);line-height:1.45}.reasons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.reason{padding:7px 9px;background:#0b1420;border:1px solid var(--line);min-width:0}.reason strong{display:block;font:700 19px ui-monospace,monospace;margin:4px 0}.decision-caution{margin:8px 0 0;font-size:11px;color:var(--muted)}.reason-title{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:11px}.verdict.yes{color:var(--green)}.verdict.wait{color:#f5cc80}.grid{grid-template-columns:minmax(210px,.92fr) minmax(215px,1fr) minmax(300px,1.38fr);gap:8px;margin-top:9px}.terminal{grid-column:2;grid-row:1}.market{grid-column:3;grid-row:1}.performance{grid-column:1;grid-row:1}.fill-log{grid-column:2 / 4}.notes{grid-column:1;grid-row:2;margin:0}.terminal canvas{height:220px}.kicker{font-size:10px}.table th,.table td{padding-inline:2px}.table{font-size:12px}.grid>.panel{padding:11px}.market strong{font-size:clamp(26px,3vw,37px)}@media(max-width:990px){.grid{grid-template-columns:minmax(230px,.85fr) minmax(0,1.3fr)}.terminal,.market,.performance,.fill-log,.notes{grid-column:auto;grid-row:auto}.notes{grid-column:1 / -1}.decision-grid{grid-template-columns:minmax(155px,.8fr) minmax(0,2fr)}}@media(max-width:650px){.grid,.decision-grid{grid-template-columns:minmax(0,1fr)}.decision-grid{gap:9px}.reasons{gap:4px}.reason{padding:6px}.reason strong{font-size:15px}.reason small{font-size:10px}.terminal canvas{height:143px}.terminal{grid-row:2}.market{grid-row:1}}
+.feed-panel{margin-top:12px;border-left:2px solid var(--pulse)}.live-quotes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;gap:6px}.live-quotes>div{border-left:1px solid var(--line);padding-left:8px}.live-quotes dt{font-size:11px;color:var(--muted)}.live-quotes dd{margin:4px 0;font:700 clamp(12px,1.6vw,21px) ui-monospace,monospace;white-space:nowrap}.flow-reason{margin-top:6px;font-size:11px;color:#c7e8f7}.macro{grid-column:1/-1}.macro ul{display:grid;grid-template-columns:1fr 1fr;gap:10px}.macro p{margin:5px 0;font-size:12px}.macro li{border-left:1px solid var(--line);padding:4px 9px}.feed-rows{display:grid;grid-template-columns:1fr 1fr;gap:10px}.feed-rows h3{margin:0 0 5px;font-size:12px}.public-log li{grid-template-columns:51px minmax(50px,1fr) minmax(60px,auto) minmax(50px,auto);font-size:11px;gap:4px}
+@media(max-width:760px){.live-quotes{grid-template-columns:repeat(3,minmax(0,1fr))}.live-quotes dd{font-size:clamp(12px,3.3vw,19px)}.feed-rows,.macro ul{grid-template-columns:1fr}.feed-rows .log{max-height:150px}}
+</style>
 <main>
 <header><div><div class="kicker">J.A.R.V.I.S. / BTC・JPY</div><h1>トレード管制室</h1></div><div class="controls"><span class="tag">仮想売買専用</span><label>成績日<select id="day"></select></label></div></header>
-<section class="panel decision" aria-labelledby="decision-heading"><div class="section-head"><h2 id="decision-heading">買い判断の根拠</h2><span>00 / SIGNAL CHECK</span></div><div class="decision-grid"><div><div class="kicker">仮想検証用シグナル</div><strong class="verdict" id="verdict">判定待ち</strong><small id="decision-status" role="status">5分足と成績を確認中</small></div><ul class="reasons" id="reasons"></ul></div><p class="decision-caution" id="caution">固定ルールで判定。実注文・利益の予測ではありません。</p></section>
+<section class="panel feed-panel"><div class="section-head"><h2>bitbank ライブ</h2><span><b id="feed-status">接続中</b> · <span id="tick-time">—</span></span></div><dl class="live-quotes"><div><dt>直近価格</dt><dd id="tick-last">—</dd></div><div><dt>最良買い</dt><dd class="plus" id="tick-bid">—</dd></div><div><dt>最良売り</dt><dd class="minus" id="tick-ask">—</dd></div><div><dt>板の価格差</dt><dd id="tick-gap">—</dd></div><div><dt>買い主導 · 60秒</dt><dd id="tick-flow">—</dd></div></dl></section><section class="panel decision" aria-labelledby="decision-heading"><div class="section-head"><h2 id="decision-heading">買い判断の根拠</h2><span>00 / SIGNAL CHECK</span></div><div class="decision-grid"><div><div class="kicker">仮想検証用シグナル</div><strong class="verdict" id="verdict">判定待ち</strong><small id="decision-status" role="status">5分足と成績を確認中</small><div id="flow-reason" class="flow-reason"></div></div><ul class="reasons" id="reasons"></ul></div><p class="decision-caution" id="caution">固定ルールで判定。実注文・利益の予測ではありません。</p></section>
 <div class="grid">
 <section class="panel terminal"><div class="section-head"><h2>稼働状況</h2><span>01 / CORE</span></div><canvas id="orb" aria-hidden="true"></canvas><p><span id="state" class="tag">取得中</span></p><p id="status" class="muted" role="status" style="margin-top:9px">公開相場に接続中</p></section>
 <section class="panel market"><div class="section-head"><h2>BTC / JPY</h2><span>02 / BITBANK</span></div><strong id="price">—</strong><div id="chart-status" class="muted">5分足の終値</div><svg id="chart" viewBox="0 0 600 160" preserveAspectRatio="none" role="img" aria-label="BTC / JPY 5分足終値"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#62ccf2" stop-opacity=".28"/><stop offset="1" stop-color="#62ccf2" stop-opacity="0"/></linearGradient></defs><path d="M0 12H600 M0 58H600 M0 104H600 M0 150H600" stroke="#263d50" fill="none"/><path id="area" fill="url(#fill)"/><path id="trace" fill="none" stroke="#83dfff" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><div id="axes" class="axes"></div></section>
 <section class="panel performance"><div class="section-head"><h2>戦略の成績</h2><span>03 / P&amp;L</span></div><table class="table"><thead><tr><th scope="col">戦略</th><th scope="col">手数料後損益</th><th scope="col">手数料</th><th scope="col">決済</th></tr></thead><tbody id="results"><tr><td colspan="4">取得中</td></tr></tbody></table></section>
-<section class="panel fill-log"><div class="section-head"><h2>仮想約定ログ</h2><span>04 / FILLS</span></div><ul class="log" id="events"><li class="empty muted">取得中</li></ul></section>
+<section class="panel fill-log"><div class="section-head"><h2>取引ログ</h2><span>04 / FILLS</span></div><div class="feed-rows"><div><h3>bitbank 公開約定</h3><ul id="public-fills" class="log public-log"><li class="empty muted">受信待ち</li></ul></div><div><h3>仮想約定ログ</h3><ul class="log" id="events"><li class="empty muted">取得中</li></ul></div></div></section>
 <section class="panel notes"><div class="section-head"><h2>次に検証すること</h2><span>05 / REVIEW</span></div><ul id="notes"><li class="muted">取得中</li></ul></section>
+<section class="panel macro"><div class="section-head"><h2>相場の外部材料</h2><span>06 / CONTEXT</span></div><ul><li><strong>米国CPI</strong> · <span id="cpi-time"></span><p id="cpi-watch" class="muted"></p><a href="https://www.bls.gov/schedule/news_release/cpi.htm">米労働統計局の発表予定</a></li><li><strong>米FOMC · 12/10 04:00 JST</strong><p class="muted">0.25ポイント利上げし4.00～4.25%に。一般に慎重材料だが、BTCの値動きの原因とは断定しない。</p><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm">FRBの公式発表</a></li></ul><p class="muted">掲載は公式日程と発表を確認した材料。ニュース・選挙の自動収集は未接続。</p></section>
 </div>
 <div class="footer"><span class="muted">実注文なし・bitbank公開データのみ</span><a href="/trading">シンプル版へ戻る</a></div>
 <details><summary>計算条件</summary>1戦略につき毎日10万円から開始。5分足で判定し、原則として次の足の始値で仮約定。片道手数料0.10%、約定価格のずれ0.05%を仮定。表示は実約定ではありません。</details>
@@ -71,21 +75,92 @@ function signal(j,m,live){
  $('caution').textContent='想定往復コスト 約'+pct(model.cost)+'（手数料＋約定価格のずれ）。値幅は過去の動きで、取れる利益ではありません。';
 }
 
+
+const cpi=Date.parse('2026-12-10T22:30:00+09:00'),nextCpi=Date.parse('2027-01-13T22:30:00+09:00');
+const clockJ=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+let reportLive,seriesLive,socket,quote,ready=false,started=0,heartbeat=0,retry=0,retryTimer,watch,painted=0,particles=[];
+const tape=new Map(), percent=x=>(x*100).toFixed(2)+'%';
+function gate(q,trades,now,event,connected,opened){
+ if(!connected||!q||now-q.seen>20000||now-q.t>20000||q.t>now+3000||q.ask<=q.bid)return {type:'hold',why:'新しい最良気配を待っています。'};
+ const xs=trades.filter(x=>x.t>now-60000&&x.t<=now+3000),total=xs.reduce((a,x)=>a+x.qty,0),buy=xs.reduce((a,x)=>a+(x.buy?x.qty:0),0);
+ const spread=(q.ask-q.bid)/((q.ask+q.bid)/2),ratio=total?buy/total:null;
+ const data={spread,ratio,count:xs.length};
+ if(Math.abs(now-event)<=900000)return {...data,type:'pass',why:'米CPI発表の前後15分は見送り。'};
+ if(now-opened<60000||xs.length<5)return {...data,type:'hold',why:'直近60秒の約定を収集中（最低5件）。'};
+ if(spread>.001)return {...data,type:'pass',why:'最良気配の価格差が0.10%を超えています。'};
+ if(ratio<.55)return {...data,type:'pass',why:'買い主導の出来高が55%未満。'};
+ return {...data,type:'ok',why:'板の価格差と買い主導の出来高も条件通過。'};
+}
+function renderFeed(now=Date.now()){
+ const evt=now<=cpi+900000?cpi:nextCpi;
+ const prior=now>cpi+900000, expired=now>nextCpi+900000;
+ $('cpi-time').textContent=expired?'次回は公式日程を確認':(prior?'1/13':'12/10')+' 22:30 JST · '+(now<evt?'発表予定':'発表時刻を経過');
+ $('cpi-watch').textContent=Math.abs(now-evt)<=900000?'発表前後15分は見送り。':'予想を下回れば上昇材料、上回れば下押し材料になり得る。市場の反応を確認する。';
+ tape.forEach((x,id)=>{if(x.t<now-120000)tape.delete(id);});
+ const xs=[...tape.values()], state=gate(quote,xs,now,evt,ready,started);
+ const fresh=state.spread!=null;
+ $('feed-status').textContent=fresh?'LIVE':ready?'配信待ち':'接続待ち';
+ $('feed-status').classList.toggle('plus',fresh);
+ $('tick-last').textContent=fresh?yen(quote.last):'—';$('tick-ask').textContent=fresh?yen(quote.ask):'—';$('tick-bid').textContent=fresh?yen(quote.bid):'—';
+ $('tick-time').textContent=fresh?clockJ.format(quote.t)+' JST':'データを取得中';
+ $('tick-gap').textContent=fresh?percent(state.spread):'—';$('tick-flow').textContent=state.ratio!=null?percent(state.ratio)+' / '+state.count+'件':'—';
+ const recent=fresh?xs.sort((a,b)=>b.t-a.t).slice(0,6):[];
+ $('public-fills').replaceChildren(...(recent.length?recent.map(x=>{const li=el('li','');li.append(el('time',clockJ.format(x.t),'muted'),el('span',x.buy?'買い主導':'売り主導',x.buy?'plus':'minus'),el('span',yen(x.p)),el('span',x.qty.toFixed(4)+' BTC'));return li;}):[el('li','公開約定の受信待ち','empty muted')]));
+ if($('day').value!=='0'){$('flow-reason').textContent='現在の板・約定は、過去日の判定には使いません。';return;}
+ if(reportLive||seriesLive)signal(reportLive,seriesLive,true);
+ $('flow-reason').textContent='リアルタイム確認：'+state.why;
+ const v=$('verdict');if(v.textContent==='買い候補'&&state.type!=='ok'){v.textContent=state.type==='hold'?'判定保留':'見送り';v.className='verdict wait';}
+}
+function receive(raw,w,now=Date.now()){
+ if(typeof raw!=='string')return;
+ if(raw.startsWith('0')){const p=JSON.parse(raw.slice(1));heartbeat=now+(Number(p.pingInterval)||25000)+(Number(p.pingTimeout)||20000);w.send('40');return;}
+ if(raw==='2'){w.send('3');heartbeat=now+80000;return;}
+ if(raw.startsWith('40')){w.send('42["join-room","ticker_btc_jpy"]');w.send('42["join-room","transactions_btc_jpy"]');ready=true;started=now;retry=0;return;}
+ if(!raw.startsWith('42'))return;
+ const [kind,e]=JSON.parse(raw.slice(2)),d=e?.message?.data;if(kind!=='message'||!d)return;
+ let n=0;const isQuote=e.room_name==='ticker_btc_jpy';
+ if(isQuote){
+  const [last,bid,ask,t]=[d.last,d.buy,d.sell,d.timestamp].map(Number);
+  if(last>0&&bid>0&&ask>0&&Number.isFinite(last+bid+ask)&&Number.isSafeInteger(t)&&t<=now+3000&&t>=now-30000&&(!quote||t>=quote.t)){quote={last,bid,ask,t,seen:now};n++;}
+ }else if(e.room_name==='transactions_btc_jpy'&&Array.isArray(d.transactions)){
+  for(const x of d.transactions.slice(0,500)){
+   const id=String(x.transaction_id??''),[t,p,qty]=[x.executed_at,x.price,x.amount].map(Number);
+   if(!id||tape.has(id)||!Number.isSafeInteger(t)||t>now+3000||t<now-120000||!Number.isFinite(p+qty)||p<=0||qty<=0||!['buy','sell'].includes(x.side))continue;
+   tape.set(id,{t,p,qty,buy:x.side==='buy'});n+=2;
+  }
+ }
+ if(n){const at=performance.now();for(let i=0;i<Math.min(n,7);i++)particles.push({at:at+36*i,angle:Math.random()*6.283,quote:isQuote});if(particles.length>65)particles.splice(0,particles.length-65);if(now-painted>=250){painted=now;renderFeed(now);}}
+}
+function connectFeed(){
+ if(socket||document.hidden)return;
+ clearTimeout(retryTimer);let w;
+ try{w=new WebSocket('wss://stream.bitbank.cc/socket.io/?EIO=4&transport=websocket');}catch{later();return;}
+ socket=w;heartbeat=Date.now()+12000;ready=false;quote=null;tape.clear();particles=[];renderFeed();
+ w.onmessage=e=>{if(socket===w)try{receive(e.data,w);}catch{}};
+ w.onerror=()=>{if(socket===w)w.close();};
+ w.onclose=()=>{if(socket!==w)return;socket=null;ready=false;quote=null;tape.clear();particles=[];renderFeed();later();};
+}
+function later(){clearTimeout(retryTimer);if(!document.hidden)retryTimer=setTimeout(connectFeed,Math.min(30000,1500*2**Math.min(retry++,6)));}
+function stopFeed(){clearTimeout(retryTimer);clearInterval(watch);const w=socket;socket=null;ready=false;quote=null;tape.clear();particles=[];if(w)w.close();}
+function startFeed(){if(document.hidden){stopFeed();return;}connectFeed();clearInterval(watch);watch=setInterval(()=>{if(socket&&Date.now()>heartbeat)socket.close();renderFeed();},1000);}
+
 async function refresh(manual=false){refreshDates();const seq=++ticket, day=$('day').value;controller?.abort();controller=new AbortController();const abort=controller, end=setTimeout(()=>abort.abort(),13000);
- if(manual){$('verdict').textContent='判定待ち';$('verdict').className='verdict';$('decision-status').textContent='選択した日の足を確認中';$('reasons').replaceChildren();$('caution').textContent='固定ルールで判定。実注文・利益の予測ではありません。';$('state').textContent='取得中';$('status').textContent='選択した日のデータを取得中';$('price').textContent='—';$('results').replaceChildren();$('events').replaceChildren();$('notes').replaceChildren();plot([]);$('chart-status').textContent='5分足を取得中';}
+ if(manual){reportLive=null;seriesLive=null;$('verdict').textContent='判定待ち';$('verdict').className='verdict';$('decision-status').textContent='選択した日の足を確認中';$('reasons').replaceChildren();$('caution').textContent='固定ルールで判定。実注文・利益の予測ではありません。';$('state').textContent='取得中';$('status').textContent='選択した日のデータを取得中';$('price').textContent='—';$('results').replaceChildren();$('events').replaceChildren();$('notes').replaceChildren();plot([]);$('chart-status').textContent='5分足を取得中';}
  const results=get('/api/paper-trading?day='+day,abort.signal).then(j=>{if(seq===ticket)render(j);return j;}).catch(()=>{if(seq===ticket)failure('成績を再取得できませんでした');});
  const prices=get('/api/paper-chart?day='+day,abort.signal).then(j=>{if(seq===ticket)plot(j.points);return j;}).catch(()=>{if(seq===ticket){plot([]);$('chart-status').textContent='チャートを取得できませんでした';}});
- const [j,m]=await Promise.all([results,prices]);if(seq===ticket)signal(j,m,day==='0');clearTimeout(end);
+ const [j,m]=await Promise.all([results,prices]);if(seq===ticket){if(day==='0'){reportLive=j;seriesLive=m;}signal(j,m,day==='0');renderFeed();}clearTimeout(end);
 }
 $('day').addEventListener('change',()=>refresh(true));refresh();setInterval(()=>{if(!document.hidden&&$('day').value==='0')refresh();},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('day').value==='0')refresh();});
 const c=$('orb'),g=c.getContext('2d'), reduced=matchMedia('(prefers-reduced-motion: reduce)'), dots=Array.from({length:400},(_,i)=>{const z=1-2*(i+.5)/400, a=i*2.3999632297, r=Math.sqrt(1-z*z);return [r*Math.cos(a),z,r*Math.sin(a)]});let last=-1e3, frame=0;
 function draw(ms){const width=c.clientWidth,height=c.clientHeight;if(!width||!height)return;const dpr=Math.min(window.devicePixelRatio||1,2);if(c.width!==Math.round(width*dpr)||c.height!==Math.round(height*dpr)){c.width=Math.round(width*dpr);c.height=Math.round(height*dpr);}g.setTransform(dpr,0,0,dpr,width/2,height/2);g.clearRect(-width/2,-height/2,width,height);
  const t=ms*.00032,r=height*.379, s=Math.sin(t),q=Math.cos(t);const glow=g.createRadialGradient(0,0,0,0,0,r*1.3);glow.addColorStop(0,'#163345');glow.addColorStop(.72,'#0c202e');glow.addColorStop(1,'#0c202e00');g.fillStyle=glow;g.beginPath();g.arc(0,0,r*1.37,0,7);g.fill();
  g.strokeStyle='#34546b';g.setLineDash([3,5]);[1.09,1.21].forEach(k=>{g.beginPath();g.arc(0,0,k*r,0,7);g.stroke();});g.setLineDash([]);
+ particles=particles.filter(f=>ms-f.at<1000);for(const f of particles){const k=(ms-f.at)/1000;if(k<0)continue;const a=f.angle+k*.7,edge=Math.min(width*.47,r*2.3),dist=r*.12+(edge-r*.12)*(1-k)**1.5,tail=Math.min(edge,dist+r*.25);const x=Math.cos(a)*dist,y=Math.sin(a)*dist*.71;g.strokeStyle=(f.quote?'rgba(105,212,255,':'rgba(121,250,183,')+(1-k)*.86+')';g.beginPath();g.moveTo(Math.cos(a-.17)*tail,Math.sin(a-.17)*tail*.71);g.lineTo(x,y);g.stroke();g.fillStyle=f.quote?'#a7e6ff':'#a4ffd2';g.fillRect(x-1,y-1,2,2);} 
  const p=dots.map(([x,y,z],i)=>{const a=x*q-z*s,b=x*s+z*q,k=1+.04*Math.sin(y*12+t*3+i*.013);return [a*r*k,(y*.971+b*.24)*r*k,b]});
  p.forEach(([x,y,z],i)=>{for(const n of [13,21])if(i+n<p.length){const [a,b,v]=p[i+n];if(Math.hypot(x-a,y-b)<r*.34){g.strokeStyle='rgba(143,209,255,'+Math.max(.035,.09+(z+v)*.062)+')';g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.stroke();}}g.fillStyle='rgba(189,234,255,'+(.19+(z+1)*.32)+')';g.fillRect(x,y,1+(z+1)*.5,1+(z+1)*.5);});
 }
 function animate(ms){if(ms-last>42){draw(ms);last=ms;}frame=0;if(!reduced.matches&&!document.hidden)frame=requestAnimationFrame(animate);}
 function motion(){if(frame)cancelAnimationFrame(frame);frame=0;if(reduced.matches)draw(0);else if(!document.hidden)frame=requestAnimationFrame(animate);}
+startFeed();document.addEventListener('visibilitychange',startFeed);window.addEventListener('pagehide',stopFeed);window.addEventListener('pageshow',startFeed);
 if(g){motion();reduced.addEventListener('change',motion);document.addEventListener('visibilitychange',motion);window.addEventListener('resize',()=>{if(reduced.matches)draw(0);});}
 </script></html>
